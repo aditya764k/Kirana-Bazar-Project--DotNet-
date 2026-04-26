@@ -1,0 +1,88 @@
+@page
+@model KiranaBazar.Pages.Categories.IndexModel
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h1><i class="bi bi-tags me-2 text-success"></i>Categories</h1>
+                <p>Manage product categories — @Model.Categories.Count category(ies)</p>
+            </div>
+            <a href="/Categories/Create" class="btn btn-success px-4">
+                <i class="bi bi-plus-lg me-2"></i>Add New Category
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+            <i class="bi bi-x-circle-fill fs-5"></i>
+            <span>@Model.ErrorMessage</span>
+        </div>
+    }
+
+    <div class="kb-card p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">#</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th style="width:120px;">Products</th>
+                        <th style="width:150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Categories.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-tags" style="font-size:2.5rem;"></i>
+                                <p class="mt-2 mb-0">No categories yet. <a href="/Categories/Create">Add one?</a></p>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <tr>
+                            <td class="text-muted fw-semibold" style="font-size:0.85rem;">@cat.Id</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-2 d-flex align-items-center justify-content-center"
+                                         style="width:36px;height:36px;background:#d1e7dd;flex-shrink:0;">
+                                        <i class="bi bi-tag-fill text-success" style="font-size:0.9rem;"></i>
+                                    </div>
+                                    <span class="fw-semibold">@cat.Name</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">@(cat.Description ?? "—")</td>
+                            <td class="text-center">
+                                <span class="badge" style="background:#cfe2ff;color:#084298;font-size:0.82rem;padding:6px 12px;">
+                                    @cat.ProductCount products
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a href="/Categories/Edit?id=@cat.Id" class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a href="/Categories/Delete?id=@cat.Id" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

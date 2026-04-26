@@ -1,0 +1,143 @@
+@page
+@model KiranaBazar.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div>
+                <h1><i class="bi bi-box-seam me-2 text-success"></i>Products</h1>
+                <p>Manage your inventory — @Model.Products.Count product(s) found</p>
+            </div>
+            <a href="/Products/Create" class="btn btn-success px-4">
+                <i class="bi bi-plus-lg me-2"></i>Add New Product
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+            <i class="bi bi-x-circle-fill fs-5"></i>
+            <span>@Model.ErrorMessage</span>
+        </div>
+    }
+
+    <!-- Search & Filter -->
+    <div class="kb-card p-3 mb-4">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label mb-1" for="searchInput">Search Product</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input type="text" id="searchInput" name="search" class="form-control border-start-0"
+                           placeholder="Search by name..." value="@Model.SearchTerm" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label mb-1" for="categoryFilter">Filter by Category</label>
+                <select id="categoryFilter" name="categoryId" class="form-select">
+                    <option value="">All Categories</option>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <option value="@cat.Id" selected="@(Model.SelectedCategoryId == cat.Id)">@cat.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-success flex-fill">
+                    <i class="bi bi-funnel me-1"></i>Filter
+                </button>
+                <a href="/Products" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Products Table -->
+    <div class="kb-card p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">#</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Unit</th>
+                        <th>Supplier</th>
+                        <th style="width:150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Products.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox" style="font-size:2.5rem;"></i>
+                                <p class="mt-2 mb-0">No products found. <a href="/Products/Create">Add one?</a></p>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var p in Model.Products)
+                    {
+                        <tr>
+                            <td class="text-muted fw-semibold" style="font-size:0.85rem;">@p.Id</td>
+                            <td class="fw-semibold">@p.Name</td>
+                            <td>
+                                <span class="badge" style="background:#d1e7dd;color:#155724;font-size:0.8rem;">
+                                    @p.CategoryName
+                                </span>
+                            </td>
+                            <td class="fw-600" style="font-weight:600;color:#198754;">₹@p.Price.ToString("N2")</td>
+                            <td>
+                                @if (p.StockQuantity < 10)
+                                {
+                                    <span class="badge stock-low px-3 py-2">
+                                        <i class="bi bi-exclamation-circle me-1"></i>@p.StockQuantity
+                                    </span>
+                                }
+                                else if (p.StockQuantity <= 30)
+                                {
+                                    <span class="badge stock-medium px-3 py-2">
+                                        <i class="bi bi-dash-circle me-1"></i>@p.StockQuantity
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge stock-high px-3 py-2">
+                                        <i class="bi bi-check-circle me-1"></i>@p.StockQuantity
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border">@p.Unit</span>
+                            </td>
+                            <td class="text-muted">@(p.Supplier ?? "—")</td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a href="/Products/Edit?id=@p.Id" class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a href="/Products/Delete?id=@p.Id" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

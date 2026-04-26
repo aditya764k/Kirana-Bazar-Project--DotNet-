@@ -1,0 +1,57 @@
+@page
+@model KiranaBazar.Pages.Categories.CreateModel
+@{
+    ViewData["Title"] = "Add New Category";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-plus-circle me-2 text-success"></i>Add New Category</h1>
+        <p>Create a new product category for your inventory</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="form-card">
+
+        @if (Model.ErrorMessage != null)
+        {
+            <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+                <i class="bi bi-x-circle-fill fs-5"></i>
+                <span>@Model.ErrorMessage</span>
+            </div>
+        }
+
+        <form method="post" novalidate>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label asp-for="Name" class="form-label">
+                        <i class="bi bi-tag me-1 text-success"></i>Category Name <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Name" class="form-control" placeholder="e.g., Grains & Pulses" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">
+                        <i class="bi bi-card-text me-1 text-success"></i>Description <span class="text-muted fw-normal">(optional)</span>
+                    </label>
+                    <textarea asp-for="Description" class="form-control" rows="3"
+                              placeholder="Short description of this category..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-check2-circle me-2"></i>Save Category
+                </button>
+                <a href="/Categories" class="btn btn-outline-secondary px-4">
+                    <i class="bi bi-arrow-left me-2"></i>Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+# Visual Studio and .NET specific ignores
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.log
+*.err
+
+# macOS / Windows OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE specific
+.idea/
+.vscode/
+
+# Custom project ignores
+graphify-out/
+appsettings.Development.json
+
+# If you want to keep your main database connection string secure, 
+# you should ideally ignore appsettings.json and use user secrets in development, 
+# but uncomment the line below if you want to ignore it here:
+# appsettings.json

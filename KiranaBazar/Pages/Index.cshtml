@@ -1,0 +1,158 @@
+@page "/dashboard"
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <h1><i class="bi bi-speedometer2 me-2 text-success"></i>Dashboard</h1>
+        <p>Welcome to Kirana Bazar — your inventory at a glance</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-5">
+        <!-- Total Products -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="kb-card p-4 h-100" style="border-top: 4px solid #198754;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <p class="text-muted mb-1 fw-semibold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Total Products</p>
+                        <h2 class="fw-800 mb-0" style="font-size:2.4rem;font-weight:800;color:#198754;">@Model.TotalProducts</h2>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center"
+                         style="width:56px;height:56px;background:#d1e7dd;">
+                        <i class="bi bi-box-seam-fill" style="font-size:1.6rem;color:#198754;"></i>
+                    </div>
+                </div>
+                <a href="/Products" class="text-decoration-none text-success fw-semibold" style="font-size:0.85rem;">
+                    View all products <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Total Categories -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="kb-card p-4 h-100" style="border-top: 4px solid #0d6efd;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <p class="text-muted mb-1 fw-semibold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Categories</p>
+                        <h2 class="fw-800 mb-0" style="font-size:2.4rem;font-weight:800;color:#0d6efd;">@Model.TotalCategories</h2>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center"
+                         style="width:56px;height:56px;background:#cfe2ff;">
+                        <i class="bi bi-tags-fill" style="font-size:1.6rem;color:#0d6efd;"></i>
+                    </div>
+                </div>
+                <a href="/Categories" class="text-decoration-none fw-semibold" style="font-size:0.85rem;color:#0d6efd;">
+                    Manage categories <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Low Stock Alert -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="kb-card p-4 h-100" style="border-top: 4px solid #dc3545;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <p class="text-muted mb-1 fw-semibold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Low Stock Alert</p>
+                        <h2 class="fw-800 mb-0" style="font-size:2.4rem;font-weight:800;color:#dc3545;">@Model.LowStockCount</h2>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center"
+                         style="width:56px;height:56px;background:#f8d7da;">
+                        <i class="bi bi-exclamation-triangle-fill" style="font-size:1.6rem;color:#dc3545;"></i>
+                    </div>
+                </div>
+                <span class="fw-semibold" style="font-size:0.85rem;color:#dc3545;">
+                    Items below threshold
+                </span>
+            </div>
+        </div>
+
+        <!-- Inventory Value -->
+        <div class="col-sm-6 col-xl-3">
+            <div class="kb-card p-4 h-100" style="border-top: 4px solid #ffc107;">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <p class="text-muted mb-1 fw-semibold" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;">Inventory Value</p>
+                        <h2 class="fw-800 mb-0" style="font-size:1.7rem;font-weight:800;color:#856404;">₹@Model.TotalValue.ToString("N2")</h2>
+                    </div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center"
+                         style="width:56px;height:56px;background:#fff3cd;">
+                        <i class="bi bi-currency-rupee" style="font-size:1.6rem;color:#856404;"></i>
+                    </div>
+                </div>
+                <span class="fw-semibold" style="font-size:0.85rem;color:#856404;">
+                    Total stock value
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Table -->
+    @if (Model.LowStockItems.Any())
+    {
+        <div class="kb-card p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h5 class="fw-700 mb-0" style="font-weight:700;">
+                    <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Low Stock Items
+                    <span class="badge bg-danger ms-2">@Model.LowStockItems.Count</span>
+                </h5>
+                <a href="/Products/Create" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Restock
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Stock Qty</th>
+                            <th>Unit</th>
+                            <th>Price</th>
+                            <th>Supplier</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.LowStockItems)
+                        {
+                            <tr>
+                                <td class="text-muted" style="font-size:0.85rem;">@item.Id</td>
+                                <td class="fw-semibold">@item.Name</td>
+                                <td><span class="badge" style="background:#d1e7dd;color:#155724;">@item.CategoryName</span></td>
+                                <td>
+                                    <span class="badge stock-low px-3 py-2">
+                                        <i class="bi bi-exclamation-circle me-1"></i>@item.StockQuantity
+                                    </span>
+                                </td>
+                                <td>@item.Unit</td>
+                                <td class="fw-semibold">₹@item.Price.ToString("N2")</td>
+                                <td class="text-muted">@(item.Supplier ?? "—")</td>
+                                <td>
+                                    <a href="/Products/Edit?id=@item.Id" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil-square me-1"></i>Edit
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="kb-card p-4 text-center">
+            <i class="bi bi-check-circle-fill text-success" style="font-size:3rem;"></i>
+            <h5 class="mt-3 fw-600" style="font-weight:600;">All items are well stocked!</h5>
+            <p class="text-muted">No products are running low on stock right now.</p>
+        </div>
+    }
+</div>
